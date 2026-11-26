@@ -48,9 +48,9 @@
                 <p class="text-error">{{ $message }}</p>
             @enderror
 
-            <button class="btn btn-neutral mt-4">
-                Register
-            </button>
+<button type="submit" id="register-button" class="btn btn-neutral mt-4">
+    Register
+</button>
 
         </fieldset>
 
