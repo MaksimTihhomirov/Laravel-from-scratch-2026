@@ -4,13 +4,14 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\IdeaRequest;
 use App\Models\Idea;
+use Illuminate\Support\Facades\Auth;
 
 class IdeaController extends Controller
 {
     public function index()
     {
         return view('ideas.index', [
-            'ideas' => Idea::all()
+            'ideas' => Auth::user()->ideas()->get()
         ]);
     }
 
@@ -21,7 +22,7 @@ class IdeaController extends Controller
 
     public function store(IdeaRequest $request)
     {
-        Idea::create([
+        Auth::user()->ideas()->create([
             'description' => $request->description,
             'state' => 'pending',
         ]);
@@ -31,6 +32,8 @@ class IdeaController extends Controller
 
     public function show(Idea $idea)
     {
+        abort_unless($idea->user_id === Auth::id(), 403);
+
         return view('ideas.show', [
             'idea' => $idea
         ]);
@@ -38,6 +41,8 @@ class IdeaController extends Controller
 
     public function edit(Idea $idea)
     {
+        abort_unless($idea->user_id === Auth::id(), 403);
+
         return view('ideas.edit', [
             'idea' => $idea
         ]);
@@ -45,6 +50,8 @@ class IdeaController extends Controller
 
     public function update(IdeaRequest $request, Idea $idea)
     {
+        abort_unless($idea->user_id === Auth::id(), 403);
+
         $idea->update([
             'description' => $request->description,
         ]);
@@ -54,6 +61,8 @@ class IdeaController extends Controller
 
     public function destroy(Idea $idea)
     {
+        abort_unless($idea->user_id === Auth::id(), 403);
+
         $idea->delete();
 
         return redirect('/ideas');
