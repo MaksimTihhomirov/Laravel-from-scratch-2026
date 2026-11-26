@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\IdeaRequest;
 use App\Models\Idea;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Gate;
 
 class IdeaController extends Controller
 {
@@ -32,7 +33,7 @@ class IdeaController extends Controller
 
     public function show(Idea $idea)
     {
-        abort_unless($idea->user_id === Auth::id(), 403);
+        Gate::authorize('view', $idea);
 
         return view('ideas.show', [
             'idea' => $idea
@@ -41,7 +42,7 @@ class IdeaController extends Controller
 
     public function edit(Idea $idea)
     {
-        abort_unless($idea->user_id === Auth::id(), 403);
+        Gate::authorize('update', $idea);
 
         return view('ideas.edit', [
             'idea' => $idea
@@ -50,7 +51,7 @@ class IdeaController extends Controller
 
     public function update(IdeaRequest $request, Idea $idea)
     {
-        abort_unless($idea->user_id === Auth::id(), 403);
+        Gate::authorize('update', $idea);
 
         $idea->update([
             'description' => $request->description,
@@ -61,7 +62,7 @@ class IdeaController extends Controller
 
     public function destroy(Idea $idea)
     {
-        abort_unless($idea->user_id === Auth::id(), 403);
+        Gate::authorize('delete', $idea);
 
         $idea->delete();
 
