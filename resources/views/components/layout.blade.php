@@ -8,10 +8,7 @@
 
     <title>{{ $title }}</title>
 
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-
-    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/daisyui@5/themes.css" rel="stylesheet">
+@vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
 <body>

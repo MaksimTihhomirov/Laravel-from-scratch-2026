@@ -1,24 +1,14 @@
-body {
-    font-family: Arial, sans-serif;
-    padding: 40px;
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@plugin "daisyui" {
+    themes: dark --default;
 }
 
-nav {
-    margin-bottom: 30px;
-}
-
-nav a {
-    margin-right: 15px;
-    text-decoration: none;
-    color: black;
-    font-weight: bold;
-}
-
-.card {
-    background: #ece8e1;
-    padding: 40px;
-    width: 600px;
-    margin-top: 30px;
-    margin-left: 520px;
-    text-align: center;
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
 }
