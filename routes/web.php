@@ -5,9 +5,19 @@ use App\Http\Controllers\RegisteredUserController;
 use App\Http\Controllers\SessionController;
 use Illuminate\Support\Facades\Route;
 
-Route::resource('ideas', IdeaController::class);
+Route::redirect('/', '/ideas');
+
+Route::middleware('auth')->group(function () {
+
+    Route::resource('ideas', IdeaController::class);
+
+    Route::post('/logout', [SessionController::class, 'destroy'])
+        ->name('logout');
+
+});
 
 Route::middleware('guest')->group(function () {
+
     Route::get('/register', [RegisteredUserController::class, 'create'])
         ->name('register');
 
@@ -19,8 +29,5 @@ Route::middleware('guest')->group(function () {
 
     Route::post('/login', [SessionController::class, 'store'])
         ->middleware('throttle:5,1');
-});
 
-Route::post('/logout', [SessionController::class, 'destroy'])
-    ->middleware('auth')
-    ->name('logout');
+});
