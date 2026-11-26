@@ -8,16 +8,13 @@ use Illuminate\Support\Facades\Route;
 Route::redirect('/', '/ideas');
 
 Route::middleware('auth')->group(function () {
-
     Route::resource('ideas', IdeaController::class);
 
     Route::post('/logout', [SessionController::class, 'destroy'])
         ->name('logout');
-
 });
 
 Route::middleware('guest')->group(function () {
-
     Route::get('/register', [RegisteredUserController::class, 'create'])
         ->name('register');
 
@@ -29,5 +26,8 @@ Route::middleware('guest')->group(function () {
 
     Route::post('/login', [SessionController::class, 'store'])
         ->middleware('throttle:5,1');
-
 });
+
+Route::get('/admin', function () {
+    return 'Private admin only area';
+})->middleware('auth')->can('view-admin');
