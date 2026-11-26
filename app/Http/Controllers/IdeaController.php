@@ -7,6 +7,8 @@ use App\Models\Idea;
 use App\Notifications\IdeaPublished;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
+use App\Jobs\UpdateIdeaStatistics;
+
 
 class IdeaController extends Controller
 {
@@ -30,7 +32,7 @@ class IdeaController extends Controller
         ]);
 
         Auth::user()->notify(new IdeaPublished($idea));
-
+        UpdateIdeaStatistics::dispatch();
         return redirect('/ideas');
     }
 
